@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Resume Builder</h1>
+      <p>Fill in your details to generate a printable resume.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel">
+      <h2>Build Your Resume</h2>
+      <form id="resume-form" novalidate>
+        <fieldset>
+          <legend>Personal Details</legend>
+          <div class="field-group">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Jane Doe" required />
+            <span class="error" data-error-for="name"></span>
+          </div>
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="e.g. jane@example.com" required />
+            <span class="error" data-error-for="email"></span>
+          </div>
+          <div class="field-group">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="e.g. +1234567890" required />
+            <span class="error" data-error-for="phone"></span>
+          </div>
+          <div class="field-group">
+            <label for="summary">Summary</label>
+            <textarea id="summary" name="summary" rows="3" placeholder="A short profile statement"></textarea>
+            <span class="error" data-error-for="summary"></span>
+          </div>
+        </fieldset>
+
+        <fieldset id="education-fieldset">
+          <legend>Education</legend>
+          <div id="education-list"></div>
+          <button type="button" id="add-education" class="secondary">Add Education</button>
+        </fieldset>
+
+        <fieldset id="work-fieldset">
+          <legend>Work Experience</legend>
+          <div id="work-list"></div>
+          <button type="button" id="add-work" class="secondary">Add Work Experience</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Skills</legend>
+          <div class="skills-input">
+            <input id="skill-input" type="text" placeholder="Add a skill and press Enter" />
+            <button type="button" id="add-skill" class="secondary">Add</button>
+          </div>
+          <div id="skills-list" class="chips"></div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit">Update Preview</button>
+          <button type="button" id="print-btn" class="secondary">Download / Print</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Live Preview</h2>
+      <div id="resume-preview" class="resume-preview"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Tip: Use the print button to save your resume as a PDF.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
